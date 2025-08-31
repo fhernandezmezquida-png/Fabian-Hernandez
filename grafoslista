@@ -1,0 +1,41 @@
+import java.util.*;
+
+class GrafoLista {
+    private HashMap<String, List<String>> listaAdy;
+
+    public GrafoLista() {
+        listaAdy = new HashMap<>();
+    }
+
+    public void agregarVertice(String v) {
+        listaAdy.putIfAbsent(v, new ArrayList<>());
+    }
+
+    public void agregarArista(String v1, String v2) {
+        listaAdy.putIfAbsent(v1, new ArrayList<>());
+        listaAdy.putIfAbsent(v2, new ArrayList<>());
+        listaAdy.get(v1).add(v2);
+        listaAdy.get(v2).add(v1); // No dirigido
+    }
+
+    public void mostrarGrafo() {
+        for (String v : listaAdy.keySet()) {
+            System.out.println(v + " -> " + listaAdy.get(v));
+        }
+    }
+
+    public static void main(String[] args) {
+        GrafoLista grafo = new GrafoLista();
+
+        grafo.agregarVertice("A");
+        grafo.agregarVertice("B");
+        grafo.agregarVertice("C");
+        grafo.agregarVertice("D");
+
+        grafo.agregarArista("A", "B");
+        grafo.agregarArista("A", "C");
+        grafo.agregarArista("B", "D");
+
+        grafo.mostrarGrafo();
+    }
+}
